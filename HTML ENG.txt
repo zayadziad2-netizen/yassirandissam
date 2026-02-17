@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future of Living | 2026 Habit Report</title>
+    <style>
+        /* =========================================
+           1. DESIGN SYSTEM (Variables)
+           ========================================= */
+        :root {
+            --bg: #ffffff;
+            --text: #1d1d1f;
+            --accent: #0071e3;
+            --secondary-bg: #f5f5f7;
+            --border: #d2d2d7;
+            --hero-text: #ffffff;
+            --card-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            --transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #111111;
+            --text: #f7f7f7;
+            --accent: #0a80ff;
+            --secondary-bg: #1c1c1e;
+            --border: #38383a;
+            --hero-text: #ffffff;
+            --card-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        /* =========================================
+           2. GLOBAL RESET
+           ========================================= */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 5px; }
+
+        /* =========================================
+           3. NAVIGATION
+           ========================================= */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; height: 50px;
+            background: rgba(var(--bg), 0.7);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -1px; }
+
+        #theme-toggle {
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           4. HERO SECTION (KHALFIYA)
+           ========================================= */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #000; /* Fallback */
+        }
+
+        /* Had l-div hiya l-khalfiya dyal hero */
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 120%;
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                              url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            will-change: transform;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--hero-text);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* =========================================
+           5. MAIN CONTENT STRUCTURE
+           ========================================= */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-intro {
+            margin-bottom: 80px;
+            max-width: 800px;
+        }
+
+        .section-intro h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           6. SHOPPING SECTION (DETAILED)
+           ========================================= */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            margin-bottom: 120px;
+            align-items: center;
+        }
+
+        .visual-container {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 600px;
+        }
+
+        .visual-container img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .visual-container:hover img { transform: scale(1.05); }
+
+        .analysis-text h3 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .analysis-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        /* =========================================
+           7. FOOD & NUTRITION SECTION
+           ========================================= */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .info-card {
+            background: var(--secondary-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            background: var(--bg);
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .info-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* =========================================
+           8. COMPARISON DATA (CHART)
+           ========================================= */
+        .data-viz {
+            background: var(--secondary-bg);
+            padding: 60px;
+            border-radius: 40px;
+            margin: 100px 0;
+        }
+
+        .bar-chart {
+            margin-top: 40px;
+        }
+
+        .bar-row {
+            margin-bottom: 20px;
+        }
+
+        .bar-label { font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+
+        .bar-track {
+            height: 12px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0;
+            transition: width 2s ease-in-out;
+        }
+
+        /* =========================================
+           9. CONCLUSION
+           ========================================= */
+        .manifesto {
+            text-align: center;
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .manifesto h2 { font-size: 4rem; margin-bottom: 40px; }
+
+        .btn-large {
+            background: var(--accent);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .btn-large:hover { opacity: 0.8; transform: scale(1.05); }
+
+        /* =========================================
+           10. FOOTER
+           ========================================= */
+        footer {
+            padding: 80px 5%;
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-brand h4 { font-size: 1.5rem; margin-bottom: 20px; }
+        .footer-col h5 { margin-bottom: 20px; font-size: 0.8rem; text-transform: uppercase; color: var(--accent); }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; font-size: 0.9rem; opacity: 0.7; }
+
+        /* =========================================
+           11. RESPONSIVE
+           ========================================= */
+        @media (max-width: 900px) {
+            .grid-layout, .food-grid, footer { grid-template-columns: 1fr; }
+            .visual-container { height: 350px; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MR.YZ</div>
+        <button id="theme-toggle">THEME</button>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <h1>our shopping habits & our eating habits.</h1>
+            <h2>Yassir and Isaame conducted a study on our shopping and eating habits</p>
+        </div>
+    </div>
+
+    <main>
+        
+        <section id="shopping" class="reveal">
+            <div class="section-intro">
+                <h2>The Consumption Loop</h2>
+                <p>Shopping has evolved from a monthly necessity into a 24/7 background process. Technology doesn't just help us buy; it predicts our desires.</p>
+            </div>
+
+            <div class="grid-layout">
+                <div class="visual-container">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop" alt="High-end Digital Shopping">
+                </div>
+                <div class="analysis-text">
+                    <h3>01. Algorithmic Retail</h3>
+                    <p>In the modern world, the "Search" is dead. Predictive analytics now populate our feeds with products based on biometric data and micro-behaviors. We are living in the age of *Passive Consumption*.</p>
+                    <h3>02. The Death of Distance</h3>
+                    <p>Logistics have reached a point where 'Same-Day' is too slow. Drone delivery and localized 'Micro-Hubs' have made the time between thought and possession almost zero.</p>
+                    <p><strong>Impact:</strong> This frictionless environment has led to a 45% increase in impulse purchasing among Gen Z and Millennials.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="food" class="reveal">
+            <div class="section-intro">
+                <h2>Nutritional Abstraction</h2>
+                <p>How the act of eating went from a communal ritual to a high-speed logistical operation.</p>
+            </div>
+
+            <div class="visual-container" style="height: 450px; margin-bottom: 60px;">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop" alt="Food Delivery and Modern Nutrition">
+            </div>
+
+            <div class="food-grid">
+                <div class="info-card">
+                    <span class="icon">🚲</span>
+                    <h3>The Ghost Kitchen Era</h3>
+                    <p>Physical restaurants are becoming showrooms. The majority of urban meals are now prepared in industrial 'Dark Kitchens' optimized solely for delivery apps.</p>
+                </div>
+                <div class="info-card">
+                    <span class="icon">💊</span>
+                    <h3>Bio-Tailored Diets</h3>
+                    <p>With smart-wearables, nutrition is becoming individualized. Meals are no longer just food; they are 'Optimized Fuel' based on blood-glucose levels and DNA.</p>
+                </div>
+                <div class="info-card">
+                    <span class="icon">🥩</span>
+                    <h3>The Alt-Protein Shift</h3>
+                    <p>Traditional agriculture is under pressure. Lab-grown meat and plant-based substitutes have moved from niche products to mainstream staples in the 2026 pantry.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal data-viz">
+            <h2>Habit Shift Metrics (2016 vs 2026)</h2>
+            <p>Visualizing the drastic change in how we spend our time and money.</p>
+            
+            <div class="bar-chart">
+                <div class="bar-row">
+                    <div class="bar-label">Online Shopping Frequency (+240%)</div>
+                    <div class="bar-track"><div class="bar-fill" data-width="95%"></div></div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-label">Home Cooking Duration (-65%)</div>
+                    <div class="bar-track"><div class="bar-fill" data-width="30%"></div></div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-label">Reliance on Delivery Apps (+400%)</div>
+                    <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal manifesto">
+            <h2>intentionality.</h2>
+            <p>The speed of modern life is a double-edged sword. While we save hours through convenience, we lose the tactile connection to our world. True luxury in 2026 is the choice to slow down.</p>
+            <a href="#" class="btn-large">Download Full Analysis</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-brand">
+            <h4>MR.YZ
+          </h4>
+            <p>Documenting the evolution of the human experience in the digital age.</p>
+        
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Organization</h5>
+            <ul>
+                <li>About Us 
+               <LI><H2>YASSIR ZAYAD AND ISSAM MERABET</H2></LI>
+                <li>class 
+                <LI><H2>TCSF 2</H2></LI>
+            </ul>
+        </div>
+        <div class="footer-col">
+
+              <LI><H5> INSTAGRAM</H5></LI>
+              <LI><H3>YASSIR___ZAYAD</H1></LI>
+            </ul>
+            <LI><H5>WhatsApp</H5></LI>
+            <LI><H3>07 11 64 97 85</H3></H2></LI>
+        </div>
+    </footer>
+
+    <script>
+        // 1. THEME TOGGLE
+        const btn = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        btn.addEventListener('click', () => {
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // 2. PARALLAX EFFECT FOR HERO
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            const heroBg = document.getElementById('hero-bg');
+            heroBg.style.transform = `translateY(${scroll * 0.4}px)`;
+        });
+
+        // 3. SCROLL REVEAL & BAR ANIMATION
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger bars if in view
+                    const bars = entry.target.querySelectorAll('.bar-fill');
+                    bars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Persistent theme
+        if(localStorage.getItem('theme') === 'dark') body.setAttribute('data-theme', 'dark');
+    </script>
+</body>
+</html>
